@@ -1,0 +1,14 @@
+[project]
+name = "ai-engineer-lab"
+version = "0.1.0"
+description = "Learning lab: Python fluency up to a LangGraph + ML/DL + observability capstone."
+requires-python = ">=3.13"
+dependencies = [
+    "anthropic>=2.23.0",
+    "matplotlib>=3.11.2",
+    "python-dotenv>=1.2.4",
+]
+
+[tool.uv]
+# This is a set of runnable scripts, not a library to install.
+package = false
