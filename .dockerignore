@@ -1,0 +1,12 @@
+# Build context for the Python image: keep secrets and other services out.
+.env
+.git
+.venv
+.ruff_cache
+.pytest_cache
+**/__pycache__
+plots
+tests
+gateway
+web
+ROADMAP.md

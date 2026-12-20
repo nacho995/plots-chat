@@ -1,0 +1,31 @@
+# The three services on one private network. Only the UI is published, and only
+# on this machine's loopback address: the API key is never reachable from the
+# rest of the network.
+#
+#   cp .env.example .env   # paste your Anthropic key
+#   docker compose up --build
+#   open http://localhost:8090
+
+services:
+  api:
+    build: .
+    env_file: .env
+    volumes:
+      - plots:/app/plots
+
+  gateway:
+    build: ./gateway
+    environment:
+      PYTHON_SERVICE_URL: http://api:8000
+    depends_on:
+      - api
+
+  web:
+    build: ./web
+    ports:
+      - "127.0.0.1:8090:8080"
+    depends_on:
+      - gateway
+
+volumes:
+  plots:
