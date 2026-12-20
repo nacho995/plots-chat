@@ -1,0 +1,362 @@
+/* Lab-notebook look: graph paper, one margin rule, stain colors. */
+:root {
+  --paper: #edf1f5;
+  --grid: #dfe5ec;
+  --grid-strong: #cfd8e2;
+  --ink: #18212e;
+  --muted: #566273;
+  --violet: #54329b; /* gentian violet */
+  --eosin: #b82a60;
+  --surface: #ffffff;
+
+  /* Width of the column left of the margin rule, where speaker names sit. */
+  --gutter: 6.5rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  background-color: var(--paper);
+  /* Graph paper: a heavy line every fifth small square. */
+  background-image:
+    linear-gradient(var(--grid-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-strong) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:
+    120px 120px,
+    120px 120px,
+    24px 24px,
+    24px 24px;
+}
+
+button,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Page frame ---- */
+
+.page {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100dvh;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.masthead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 0 1rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.masthead-name {
+  margin: 0;
+  font-weight: 700;
+  font-stretch: 85%;
+  font-size: 1.125rem;
+}
+
+.quiet-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--violet);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.quiet-button:disabled {
+  color: var(--muted);
+}
+
+/* ---- The log: speaker names left of the margin rule, content right ---- */
+
+.log {
+  position: relative;
+  padding: 2rem 0 3rem;
+}
+
+/* The notebook's margin rule, running the full height of the log. */
+.log::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--gutter);
+  width: 2px;
+  background: var(--violet);
+}
+
+/* Scroll target after the last entry. The margin keeps the newest text clear
+   of the composer, which is docked over the bottom of the window. */
+.log-end {
+  scroll-margin-bottom: 9rem;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: var(--gutter) minmax(0, 1fr);
+}
+
+.entry + .entry {
+  margin-top: 1.75rem;
+}
+
+.entry-speaker {
+  grid-column: 1;
+  margin: 0;
+  padding-right: 1rem;
+  text-align: right;
+  font-weight: 600;
+  color: var(--violet);
+}
+
+.entry-body {
+  grid-column: 2;
+  max-width: 62ch;
+  padding-left: 1.5rem;
+}
+
+.entry-body > :first-child {
+  margin-top: 0;
+}
+
+.entry-body > :last-child {
+  margin-bottom: 0;
+}
+
+.entry-body p,
+.entry-body ul,
+.entry-body ol {
+  margin: 0 0 0.75rem;
+}
+
+.entry-body ul,
+.entry-body ol {
+  padding-left: 1.25rem;
+}
+
+.entry-body code {
+  padding: 0.05em 0.3em;
+  border: 1px solid var(--grid-strong);
+  border-radius: 3px;
+  background: var(--surface);
+  font-size: 0.9em;
+}
+
+/* What the user typed keeps its own line breaks. */
+.entry-question {
+  white-space: pre-wrap;
+  font-weight: 500;
+}
+
+/* ---- Charts: taped into the notebook as figures ---- */
+
+.plot {
+  max-width: 34rem;
+  margin: 1rem 0 0;
+  padding: 0.5rem 0.5rem 0.4rem;
+  border: 1px solid var(--ink);
+  background: var(--surface);
+}
+
+.plot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.plot figcaption {
+  padding-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* ---- Empty log ---- */
+
+.headline {
+  max-width: 13ch;
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+.lede {
+  max-width: 46ch;
+}
+
+.entry-body .examples-intro {
+  margin: 2rem 0 0.6rem;
+  color: var(--muted);
+}
+
+.entry-body .examples {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.examples button {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--ink);
+  border-left: 4px solid var(--violet);
+  border-radius: 0 4px 4px 0;
+  background: var(--surface);
+  text-align: left;
+}
+
+.examples button:hover {
+  background: #f4f0fb;
+}
+
+/* ---- Waiting for the answer ---- */
+
+.working {
+  color: var(--muted);
+}
+
+.working-dots span {
+  animation: working-pulse 1.2s infinite both;
+}
+
+.working-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.working-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes working-pulse {
+  0%,
+  60%,
+  100% {
+    opacity: 0.2;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .working-dots span {
+    animation: none;
+  }
+}
+
+/* ---- Composer, docked to the bottom of the window ---- */
+
+.composer {
+  position: sticky;
+  bottom: 0;
+  padding: 0.9rem 0 1.1rem;
+  border-top: 2px solid var(--ink);
+  /* Solid, so log text scrolling underneath stays hidden. */
+  background: var(--paper);
+}
+
+.composer-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.6rem;
+}
+
+.composer textarea {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.75rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  background: var(--surface);
+  resize: none;
+}
+
+.composer textarea::placeholder {
+  color: var(--muted);
+}
+
+.send-button {
+  padding: 0 1.4rem;
+  border: 1.5px solid var(--violet);
+  border-radius: 4px;
+  background: var(--violet);
+  color: #fff;
+  font-weight: 700;
+}
+
+.send-button:disabled {
+  border-color: var(--muted);
+  background: transparent;
+  color: var(--muted);
+}
+
+.composer-error {
+  margin: 0 0 0.7rem;
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--eosin);
+  color: var(--eosin);
+  font-weight: 500;
+}
+
+/* ---- Narrow screens: no gutter, speaker name sits above its entry ---- */
+
+@media (max-width: 36rem) {
+  :root {
+    --gutter: 0rem;
+  }
+
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .entry-speaker,
+  .entry-body {
+    grid-column: 1;
+    padding: 0 0 0 1rem;
+    text-align: left;
+  }
+
+  .entry-speaker {
+    margin-bottom: 0.15rem;
+  }
+}
