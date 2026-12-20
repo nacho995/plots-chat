@@ -20,48 +20,50 @@ load_dotenv()
 MODEL = "claude-haiku-4-5"
 
 TOOLS = [
-      {
-          "name": "summarize_measurements",
-          "description": (
-              "Compute basic statistics (count, mean, min, max) over a list of "
-              "numeric measurements from a mixing run."
-          ),
-          "input_schema": {
-              "type": "object",
-              "properties": {
-                  "values": {
-                      "type": "array",
-                      "items": {"type": "number"},
-                      "description": "The numeric measurements to summarize.",
-                  },
-              },
-              "required": ["values"],
-          },
-      }
-  ]
+    {
+        "name": "summarize_measurements",
+        "description": (
+            "Compute basic statistics (count, mean, min, max) over a list of "
+            "numeric measurements from a mixing run."
+        ),
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "values": {
+                    "type": "array",
+                    "items": {"type": "number"},
+                    "description": "The numeric measurements to summarize.",
+                },
+            },
+            "required": ["values"],
+        },
+    }
+]
+
 
 def summarize_measurements(values: list[float]) -> dict:
-    """ our code, claude never runs it we do"""
+    """our code, claude never runs it we do"""
     return {
-          "count": len(values),
-          "mean": sum(values) / len(values),
-          "min": min(values),
-          "max": max(values),
-      }
+        "count": len(values),
+        "mean": sum(values) / len(values),
+        "min": min(values),
+        "max": max(values),
+    }
+
 
 def main() -> None:
-    client =anthropic.Anthropic()
+    client = anthropic.Anthropic()
 
-    #The conversation starts with the users question
+    # The conversation starts with the users question
     messages = [
-          {
-              "role": "user",
-              "content": (
-                  "These are the readings from mixing run 7: "
-                  "0.8, 1.2, 0.95, 1.1, 0.7. What is the average, and the max?"
-              ),
-          }
-      ]
+        {
+            "role": "user",
+            "content": (
+                "These are the readings from mixing run 7: "
+                "0.8, 1.2, 0.95, 1.1, 0.7. What is the average, and the max?"
+            ),
+        }
+    ]
 
     # First call: Claude decides to use the tool.
     message = client.messages.create(
@@ -82,7 +84,7 @@ def main() -> None:
             tool_results.append(
                 {
                     "type": "tool_result",
-                    "tool_use_id": block.id,     # links result to the request
+                    "tool_use_id": block.id,  # links result to the request
                     "content": str(output),
                 }
             )

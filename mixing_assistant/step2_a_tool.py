@@ -38,27 +38,28 @@ TOOLS = [
     }
 ]
 
+
 def main() -> None:
-    client= anthropic.Anthropic()
+    client = anthropic.Anthropic()
 
     message = client.messages.create(
         model="claude-haiku-5-5",
-          max_tokens=500,
-          tools=TOOLS,
-          messages=[
-              {
-                  "role": "user",
-                  "content": (
-                      "These are the readings from mixing run 7: "
-                      "0.8, 1.2, 0.95, 1.1, 0.7. What is the average?"
-                  ),
-              },
-          ],
+        max_tokens=500,
+        tools=TOOLS,
+        messages=[
+            {
+                "role": "user",
+                "content": (
+                    "These are the readings from mixing run 7: "
+                    "0.8, 1.2, 0.95, 1.1, 0.7. What is the average?"
+                ),
+            },
+        ],
     )
 
     print("stop_reason:", message.stop_reason)
 
-    #the response is a list of blocks. A tool request is a 'tool_use' block
+    # the response is a list of blocks. A tool request is a 'tool_use' block
     for block in message.content:
         if block.type == "text":
             print("TEXT:", block.text)
