@@ -5,8 +5,6 @@ import {
 } from '@nestjs/common';
 import { PYTHON_SERVICE_URL } from './config.js';
 
-// The Python FastAPI service that holds the AI brain.
-
 @Injectable()
 export class ChatService {
   async chat(messages: unknown[]): Promise<unknown> {
