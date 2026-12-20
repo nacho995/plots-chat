@@ -5,8 +5,10 @@ description = "Learning lab: Python fluency up to a LangGraph + ML/DL + observab
 requires-python = ">=3.13"
 dependencies = [
     "anthropic>=2.23.0",
+    "fastapi>=0.168.3",
     "matplotlib>=3.11.2",
     "python-dotenv>=1.2.4",
+    "uvicorn[standard]>=0.58.0",
 ]
 
 [tool.uv]

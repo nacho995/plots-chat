@@ -82,17 +82,28 @@ TOOLS = [
     },
 ]
 
-def run_tool(block) -> dict:
-    """Run the tool Claude asked for and return a tool_result dict."""
+def run_tool(block, plots: list[str]) -> dict:
+    """Run the tool Claude asked for and return a tool_result dict.
+
+    Side effect: if the tool saved a chart, its URL is appended to `plots`.
+    """
     function = TOOL_FUNCTIONS[block.name]
     output = function(**block.input)
+    
+    if "saved_to" in output:
+        plots.append("/" + output["saved_to"])
+    
     return {
           "type": "tool_result",
           "tool_use_id": block.id,
           "content": str(output),
       }
-def ask(client, messages) -> str:
-      """Send the conversation and keep running tools until Claude is done."""
+def ask(client, messages) -> tuple[str, list[str]]:
+      """Send the conversation and keep running tools until Claude is done.
+
+    Returns the final text answer and the URLs of any charts created.
+    """
+      plots: list[str] = []
       while True:
           message = client.messages.create(
               model=MODEL, max_tokens=800, tools=TOOLS, messages=messages,
@@ -100,11 +111,12 @@ def ask(client, messages) -> str:
           messages.append({"role": "assistant", "content": message.content})
 
           if message.stop_reason != "tool_use":
-              # No more tools wanted: return the final text answer.
-              return message.content[0].text
+              # Join every text block: the first block is not guaranteed to be text.
+              answer = "".join(b.text for b in message.content if b.type == "text")
+              return answer, plots
 
           # Run every tool Claude asked for, then send the results back.
-          tool_results = [run_tool(b) for b in message.content if b.type == "tool_use"]
+          tool_results = [run_tool(b, plots) for b in message.content if b.type == "tool_use"]
           messages.append({"role": "user", "content": tool_results})
 
 
@@ -119,7 +131,9 @@ def main() -> None:
             ),
         }
     ]
-    print(ask(client, messages))
+    answer, plots = ask(client, messages)
+    print("answer:", answer)
+    print("plots:", plots)
 
 
 if __name__ == "__main__":

@@ -16,3 +16,8 @@ __pycache__/
 # Generated plots
 plots/
 *.png
+
+# Node (gateway, web)
+node_modules/
+dist/
+*.tsbuildinfo
