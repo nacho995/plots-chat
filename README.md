@@ -74,20 +74,38 @@ piece at a time. Each runs on its own:
 uv run mixing_assistant/step1_hello_claude.py
 ```
 
+## Run it with Docker
+
+The same three services as containers, with nothing to install but Docker:
+
+```bash
+cp .env.example .env    # then paste your key into .env
+docker compose up --build
+```
+
+Open http://localhost:8090. Only the UI is published, and only on this
+machine's loopback address; the gateway and the Python service are reachable
+only from the other containers.
+
 ## Checks
 
 ```bash
-uvx ruff check mixing_assistant/           # Python lint
-cd gateway && npm run lint && npm test     # gateway
-cd web && npm run lint && npm test         # UI
+uv run ruff check mixing_assistant tests && uv run pytest    # Python
+cd gateway && npm run lint && npm test && npm run test:e2e   # gateway
+cd web && npm run lint && npm test                           # UI
 ```
+
+No test calls the Anthropic API: the Python tests replace the client with
+scripted replies, and the gateway tests replace the Python service. GitHub
+Actions runs all of the above and builds the three images on every push and
+pull request (`.github/workflows/ci.yml`).
 
 ## Known limits
 
-- The Python service has no automated tests yet.
 - Charts are named after the run id, so two runs with the same id overwrite each
   other, and concurrent requests can interfere with each other's chart.
 - There is no cap on tool rounds per request and no request timeout.
+- CI builds the images but does not publish or deploy them.
 
 ## License
 
