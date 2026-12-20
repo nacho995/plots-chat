@@ -14,3 +14,10 @@ dependencies = [
 [tool.uv]
 # This is a set of runnable scripts, not a library to install.
 package = false
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
